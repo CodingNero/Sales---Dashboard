@@ -1,5 +1,11 @@
 dash==2.14.2
 dash-bootstrap-components==1.5.0
 plotly==5.18.0
-pandas==2.1.4
-numpy==1.26.2
+pandas>=2.1.4,<3
+numpy>=1.26.2
+matplotlib>=3.8.2
+seaborn>=0.13.0
+nbformat>=5.9.2
+statsmodels>=0.14.0
+nbconvert>=7.11.0
+ipykernel>=6.27.1
