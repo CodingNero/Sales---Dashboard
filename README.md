@@ -57,10 +57,12 @@ sales-dashboard/
 
 ## ⚙️ Quick Start Guide
 
+**You need:** Git and Python (tested on 3.13).
+
 ### 1. Clone & Setup Environment
 ```bash
-git clone <your-repo-url>
-cd sales-dashboard
+git clone https://github.com/CodingNero/Sales---Dashboard.git
+cd Sales---Dashboard
 
 # Create and activate virtual environment
 python -m venv venv
@@ -75,14 +77,24 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Run the Pipeline
+### 3. Download the Data
+The raw data is not in this repo. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) from Kaggle (free account needed), unzip it, and put these 6 files directly in `data/`:
 
-**Step A: Ingest and Clean Data** (Ensure you've downloaded the Olist dataset into `data/`)
+- `olist_orders_dataset.csv`
+- `olist_order_items_dataset.csv`
+- `olist_order_payments_dataset.csv`
+- `olist_customers_dataset.csv`
+- `olist_products_dataset.csv`
+- `olist_sellers_dataset.csv`
+
+### 4. Run the Pipeline
+
+**Step A: Ingest and Clean Data** (required)
 ```bash
 python scripts/data_ingestion.py
 ```
 
-**Step B: Generate and Run Notebooks**
+**Step B: Generate and Run Notebooks** (optional, the dashboard does not need them)
 ```bash
 python scripts/generate_eda_notebook.py
 jupyter nbconvert --execute --to notebook --inplace notebooks/eda.ipynb
